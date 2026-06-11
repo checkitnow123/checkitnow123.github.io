@@ -3,23 +3,148 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="checkitnow123 GitHub Pages — Mark Six Smart Wheel Extension support">
-  <title>checkitnow123.github.io</title>
+  <meta name="description" content="Mark Six Smart Wheel Chrome 擴充功能支援網站 — 提供擴充功能說明、私隱政策及廣告投放橋樑頁。">
+  <title>Mark Six Smart Wheel Extension - Support Site</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      line-height: 1.55;
+    }
+    /* Extension iframe: popup loads ?embed=1 — ad only, transparent, fixed height */
+    body.is-embed {
+      background: transparent;
+      overflow: hidden;
+      width: 100%;
+      height: 60px;
+      min-height: 60px;
+      max-height: 60px;
+    }
+    body.is-embed .site-shell { display: none !important; }
+    body.is-embed .ad-bridge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 60px;
+      min-height: 60px;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+    }
+    .ad-bridge {
+      width: 100%;
+      max-width: 550px;
+      margin: 0 auto;
+      padding: 8px 0;
+    }
+    .ad-slot {
+      display: block;
+      width: 100%;
+      min-height: 50px;
+      text-align: center;
+    }
+    body.is-embed .ad-slot { min-height: 50px; max-height: 60px; overflow: hidden; }
+    .ad-placeholder {
+      font-size: 11px;
+      color: #86868b;
+      padding: 16px 12px;
+      border: 1px dashed #d2d2d7;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    body.is-embed .ad-placeholder {
+      padding: 8px;
+      font-size: 10px;
+      border: none;
+      background: transparent;
+    }
+    .site-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.1rem; margin: 28px 0 10px; }
+    p { margin: 0 0 12px; color: #424245; }
+    .muted { color: #86868b; font-size: 0.92rem; }
+    ul { margin: 0 0 12px; padding-left: 1.25rem; color: #424245; }
+    a { color: #0071e3; }
+    footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid #d2d2d7; font-size: 0.88rem; color: #86868b; }
+  </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8852438518844490"
     crossorigin="anonymous"></script>
-  <meta http-equiv="refresh" content="0;url=https://checkitnow123.github.io/marksix/">
-  <style>
-    body {
-      margin: 0; padding: 24px;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', sans-serif;
-      background: #f5f5f7; color: #1d1d1f; line-height: 1.5;
-    }
-    a { color: #0071e3; }
-  </style>
 </head>
 <body>
-  <p>Mark Six Smart Wheel Extension 支援網站已移至
-    <a href="https://checkitnow123.github.io/marksix/">/marksix/</a>。</p>
-  <p><a href="https://checkitnow123.github.io/marksix/privacy.html">私隱政策</a></p>
+  <!-- 廣告區：全站與 iframe 共用；embed 模式只顯示此區 -->
+  <div class="ad-bridge" id="ad-bridge">
+    <div class="ad-slot" id="ad-slot">
+      <div class="ad-placeholder" id="ad-placeholder">
+        AdSense 廣告位（審批通過後顯示）
+      </div>
+
+      <!--
+      審批通過後取消註解，並刪除上方 #ad-placeholder：
+
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="XXXXXXXXXX"
+           data-ad-format="horizontal"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+  </div>
+
+  <!-- 支援網站內容：俾 Google AdSense 審核用（iframe embed 時隱藏） -->
+  <main class="site-shell">
+    <h1>六合彩聰明組合 Chrome 插件 · 支援網站</h1>
+    <p class="muted">Mark Six Smart Wheel Extension — Support &amp; Ad Bridge</p>
+
+    <p>
+      本網站為 <strong>六合彩聰明組合</strong> Chrome 擴充功能之官方支援頁，
+      提供功能說明、私隱政策，以及符合 Manifest V3 規範的廣告橋樑服務
+      （廣告透過 iframe 載入，不在擴充功能內直接執行第三方 script）。
+    </p>
+
+    <h2>擴充功能功能</h2>
+    <ul>
+      <li>香港六合彩歷史開獎數據分析（公開來源 lottery.hk）</li>
+      <li>聰明組合、Bradford 17 注、12 字中 6 保 5 等注項生成</li>
+      <li>一鍵對獎（自動注單或手動揀號）</li>
+      <li>非香港賽馬會官方產品；數據僅供參考</li>
+    </ul>
+
+    <h2>廣告橋樑說明</h2>
+    <p>
+      擴充功能 popup 底部以 iframe 載入本頁之
+      <code>?embed=1</code> 模式，尺寸約 550×60 px，只顯示廣告區域。
+      全頁模式供使用者及 AdSense 審核瀏覽完整說明。
+    </p>
+
+    <h2>免責聲明</h2>
+    <p class="muted">
+      本工具及網站不提供投注、不代購彩票、不連接香港賽馬會交易系統。
+      請理性參與，遵守本地法律。第三方廣告內容由廣告商負責，與香港賽馬會無關。
+    </p>
+
+    <footer>
+      <a href="privacy.html">私隱政策 Privacy Policy</a>
+      · © Mark Six Smart Wheel Extension
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var inIframe = window.self !== window.top;
+      var embed = params.get('embed') === '1' || inIframe;
+      if (embed) document.body.classList.add('is-embed');
+    })();
+  </script>
 </body>
 </html>
